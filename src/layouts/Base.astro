@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import { t, ui, url, routes, type Lang } from '../lib/i18n';
+import ThemeMenu from '../components/ThemeMenu.astro';
 
 interface Props {
   lang: Lang;
@@ -35,6 +36,27 @@ const socialLabels: Record<string, string> = {
 <html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'}>
   <head>
     <meta charset="utf-8" />
+    <meta name="theme-color" content="#f8f8f9" />
+    <script is:inline>
+      // The theme before the page paints: the person's choice (the header's menu), else the device's.
+      (() => {
+        const root = document.documentElement;
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          let choice = null;
+          try {
+            choice = localStorage.getItem('theme');
+          } catch {}
+          if (choice !== 'light' && choice !== 'dark') choice = 'system';
+          root.dataset.themeChoice = choice;
+          root.dataset.theme = choice === 'system' ? (dark.matches ? 'dark' : 'light') : choice;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#09090b' : '#f8f8f9');
+        };
+        apply();
+        dark.addEventListener('change', apply);
+        window.applyTheme = apply;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
@@ -42,8 +64,6 @@ const socialLabels: Record<string, string> = {
     <link rel="alternate" hreflang={other === 'fr' ? 'fr-CA' : 'en-CA'} href={new URL(url(altHref), Astro.site)} />
     <link rel="icon" href={url('/favicon.ico')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#f8f8f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MySweetSport" />
     <meta property="og:title" content={pageTitle} />
@@ -75,6 +95,7 @@ const socialLabels: Record<string, string> = {
             </svg>
             {s.switchLangCode}
           </a>
+          <ThemeMenu labels={s.theme} />
           <a class="contact-link" href={url(`${home}#contact`)}>{s.nav.contact}</a>
         </div>
       </div>

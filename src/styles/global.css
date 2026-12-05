@@ -9,30 +9,34 @@
   The page follows the device's choice. Values are Talent's (src/app/globals.css).
 */
 :root {
+  /* The theme: the device's by default; light or dark when the person picks one (the header's menu
+     sets data-theme on <html> before the page paints). Colours are light-dark() pairs, so they follow
+     color-scheme, and still follow the device when scripts are off. */
   color-scheme: light dark;
 
-  --background: oklch(1 0 0);
-  --canvas: oklch(0.978 0.002 286.32);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.53 0.016 285.938);
-  --subtle: oklch(0.705 0.015 286.067);
-  --border: oklch(0.92 0.004 286.32);
-  --border-strong: oklch(0.87 0.006 286.32);
-  --ring-card: oklch(0.141 0.005 285.823 / 10%);
-  --input: oklch(0.92 0.004 286.32);
-  --primary: oklch(0.527 0.154 150.069);
-  --primary-hover: oklch(0.47 0.14 150.069);
+  --background: light-dark(oklch(1 0 0), oklch(0.141 0.005 285.823));
+  --canvas: light-dark(oklch(0.978 0.002 286.32), oklch(0.141 0.005 285.823));
+  --foreground: light-dark(oklch(0.141 0.005 285.823), oklch(0.985 0 0));
+  --card: light-dark(oklch(1 0 0), oklch(0.21 0.006 285.885));
+  --muted: light-dark(oklch(0.967 0.001 286.375), oklch(0.274 0.006 286.033));
+  --muted-foreground: light-dark(oklch(0.53 0.016 285.938), oklch(0.705 0.015 286.067));
+  --subtle: light-dark(oklch(0.705 0.015 286.067), oklch(0.552 0.016 285.938));
+  --border: light-dark(oklch(0.92 0.004 286.32), oklch(1 0 0 / 10%));
+  --border-strong: light-dark(oklch(0.87 0.006 286.32), oklch(1 0 0 / 18%));
+  --ring-card: light-dark(oklch(0.141 0.005 285.823 / 10%), oklch(1 0 0 / 10%));
+  --input: light-dark(oklch(0.92 0.004 286.32), oklch(1 0 0 / 15%));
+  --primary: light-dark(oklch(0.527 0.154 150.069), oklch(0.448 0.119 151.328));
+  --primary-hover: light-dark(oklch(0.47 0.14 150.069), oklch(0.5 0.13 151.328));
   --primary-foreground: oklch(0.982 0.018 155.826);
-  /* Green for text and icons: a step darker than the button green on light. */
-  --primary-text: oklch(0.5 0.154 150.069);
-  --primary-soft: oklch(0.527 0.154 150.069 / 10%);
-  --primary-line: oklch(0.527 0.154 150.069 / 40%);
-  --hero-glow: oklch(0.723 0.219 149.579 / 14%);
-  --shadow: 0 1px 2px oklch(0.141 0.005 285.823 / 4%), 0 12px 32px -16px oklch(0.141 0.005 285.823 / 14%);
-  --logo-light: block;
-  --logo-dark: none;
+  /* Green for text and icons: darker than the button green on light, lighter on dark. */
+  --primary-text: light-dark(oklch(0.5 0.154 150.069), oklch(0.78 0.19 150));
+  --primary-soft: light-dark(oklch(0.527 0.154 150.069 / 10%), oklch(0.723 0.219 149.579 / 14%));
+  --primary-line: light-dark(oklch(0.527 0.154 150.069 / 40%), oklch(0.723 0.219 149.579 / 40%));
+  --hero-glow: light-dark(oklch(0.723 0.219 149.579 / 14%), oklch(0.723 0.219 149.579 / 12%));
+  --shadow-soft: light-dark(oklch(0.141 0.005 285.823 / 4%), oklch(0 0 0 / 30%));
+  --shadow-deep: light-dark(oklch(0.141 0.005 285.823 / 14%), oklch(0 0 0 / 60%));
+  --shadow: 0 1px 2px var(--shadow-soft), 0 14px 36px -18px var(--shadow-deep);
+  --popover-shadow: 0 1px 2px var(--shadow-soft), 0 12px 32px -8px var(--shadow-deep);
 
   --font-heading: 'Outfit Variable', 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -51,30 +55,11 @@
   --radius: 0.875rem;
   --radius-card: 1rem;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.141 0.005 285.823);
-    --canvas: oklch(0.141 0.005 285.823);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.274 0.006 286.033);
-    --muted-foreground: oklch(0.705 0.015 286.067);
-    --subtle: oklch(0.552 0.016 285.938);
-    --border: oklch(1 0 0 / 10%);
-    --border-strong: oklch(1 0 0 / 18%);
-    --ring-card: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --primary: oklch(0.448 0.119 151.328);
-    --primary-hover: oklch(0.5 0.13 151.328);
-    --primary-text: oklch(0.78 0.19 150);
-    --primary-soft: oklch(0.723 0.219 149.579 / 14%);
-    --primary-line: oklch(0.723 0.219 149.579 / 40%);
-    --hero-glow: oklch(0.723 0.219 149.579 / 12%);
-    --shadow: 0 1px 2px oklch(0 0 0 / 30%), 0 16px 40px -20px oklch(0 0 0 / 60%);
-    --logo-light: none;
-    --logo-dark: block;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @media (min-width: 640px) {
@@ -193,12 +178,21 @@ p {
   color: var(--primary-text);
 }
 
-/* The logo for the current scheme (navy on light, white on dark). */
-.logo-light {
-  display: var(--logo-light);
+/* The logo for the theme showing: navy on light, white on dark. (Without scripts, the device's.) */
+.logo-dark,
+[data-theme='dark'] .logo-light {
+  display: none;
 }
-.logo-dark {
-  display: var(--logo-dark);
+[data-theme='dark'] .logo-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .logo-light {
+    display: none;
+  }
+  :root:not([data-theme]) .logo-dark {
+    display: block;
+  }
 }
 
 /* Buttons: Talent's pill buttons (default and outline, size xl) */
