@@ -125,7 +125,7 @@ const zones = [4, 3, 2, 5, 6, 1];
     /* All sizes below are in cqw so the whole scene scales as one picture */
   }
 
-  /* Talent console (Talent: dark, #18CF48, Inter + mono numbers) */
+  /* Talent console, in Talent's own colours: zinc, green, Inter + mono numbers. Dark here; light below. */
   .browser {
     position: absolute;
     top: 0;
@@ -453,6 +453,74 @@ const zones = [4, 3, 2, 5, 6, 1];
     color: #8a9c96;
     font-size: 1.3cqw;
   }
+
+  /* In the light theme the console is light, as Talent's is. (The Go app is dark only.) */
+  :global([data-theme='light']) .browser {
+    background: #fff;
+    border-color: oklch(0.141 0.005 285.823 / 10%);
+    box-shadow:
+      0 4cqw 10cqw -4cqw oklch(0.141 0.005 285.823 / 22%),
+      0 0 0 1px oklch(0.141 0.005 285.823 / 4%);
+  }
+  :global([data-theme='light']) .chrome {
+    background: #f4f4f5;
+    border-bottom-color: #e4e4e7;
+  }
+  :global([data-theme='light']) .dots i {
+    background: #d4d4d8;
+  }
+  :global([data-theme='light']) .addr {
+    background: #fff;
+    color: #71717a;
+  }
+  :global([data-theme='light']) .side {
+    background: #fafafa;
+    border-right-color: #e4e4e7;
+  }
+  :global([data-theme='light']) .nav {
+    color: #71717a;
+  }
+  :global([data-theme='light']) .nav.on {
+    background: #f4f4f5;
+    color: #18181b;
+  }
+  :global([data-theme='light']) .eyebrow-s {
+    color: #15803d;
+  }
+  :global([data-theme='light']) .h,
+  :global([data-theme='light']) .v {
+    color: #18181b;
+  }
+  :global([data-theme='light']) .stat {
+    background: #fff;
+    border-color: #e4e4e7;
+  }
+  :global([data-theme='light']) .k,
+  :global([data-theme='light']) .ps {
+    color: #71717a;
+  }
+  :global([data-theme='light']) .table {
+    border-color: #e4e4e7;
+  }
+  :global([data-theme='light']) .tr {
+    color: #27272a;
+  }
+  :global([data-theme='light']) .tr + .tr {
+    border-top-color: #f4f4f5;
+  }
+  :global([data-theme='light']) .av {
+    background: #f4f4f5;
+    color: #52525b;
+  }
+  :global([data-theme='light']) .pill {
+    background: rgba(22, 163, 74, 0.1);
+    color: #15803d;
+  }
+  :global([data-theme='light']) .pill.warn {
+    background: rgba(245, 158, 11, 0.16);
+    color: #a16207;
+  }
+  
 
   /* Gentle float on the phone; global reduced-motion rule stops it */
   @media (prefers-reduced-motion: no-preference) {

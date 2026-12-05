@@ -27,11 +27,14 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{s.eyebrow}</p>
+        <p class="eyebrow">{s.eyebrow}</p>
         <h1>{t(home.hero.title, lang)}</h1>
         <p class="lede">{t(home.hero.subtitle, lang)}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#produits">{t(home.hero.primaryCta, lang)}</a>
+          <a class="btn btn-primary" href="#produits">
+            {t(home.hero.primaryCta, lang)}
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
           {
             home.contact.demoUrl && (
               <a class="btn btn-ghost" href={home.contact.demoUrl} rel="noopener">
@@ -49,7 +52,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
 
   <section class="about" aria-labelledby="about-title">
     <div class="wrap about-grid" data-reveal>
-      <h2 id="about-title"><span class="kicker" aria-hidden="true">01</span>{t(home.about.title, lang)}</h2>
+      <h2 id="about-title"><span class="kicker eyebrow" aria-hidden="true">01</span>{t(home.about.title, lang)}</h2>
       <div>
         <div class="prose about-body" set:html={rich(home.about.body, lang)} />
         {
@@ -71,7 +74,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   <section id="solutions" class="solutions" aria-labelledby="solutions-title">
     <div class="wrap">
       <header class="section-head" data-reveal>
-        <h2 id="solutions-title"><span class="kicker" aria-hidden="true">02</span>{t(home.solutions.title, lang)}</h2>
+        <h2 id="solutions-title"><span class="kicker eyebrow" aria-hidden="true">02</span>{t(home.solutions.title, lang)}</h2>
         <p>{t(home.solutions.intro, lang)}</p>
       </header>
       <ul class="solution-list">
@@ -93,9 +96,12 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   <section id="produits" class="products" aria-labelledby="products-title">
     <div class="wrap">
       <header class="section-head" data-reveal>
-        <h2 id="products-title"><span class="kicker" aria-hidden="true">03</span>{s.productsTitle}</h2>
+        <h2 id="products-title"><span class="kicker eyebrow" aria-hidden="true">03</span>{s.productsTitle}</h2>
         <p>{s.productsIntro}</p>
       </header>
+      <p class="measure" data-reveal>
+        <span aria-hidden="true"></span>{s.productsCount(products.length)}<span aria-hidden="true"></span>
+      </p>
       <div class="product-grid">
         {
           products.map(({ data: p }, i) => (
@@ -112,13 +118,17 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
               {p.features && p.features.length > 0 && (
                 <ul class="features">
                   {p.features.map((f) => (
-                    <li>{t(f, lang)}</li>
+                    <li>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10" /></svg>
+                      {t(f, lang)}
+                    </li>
                   ))}
                 </ul>
               )}
               <div class="product-actions">
                 <a class="btn btn-primary" href={p.url} rel="noopener">
                   {t(p.cta, lang)}
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   <span class="visually-hidden">: {p.name}</span>
                 </a>
                 {p.appStoreUrl && (
@@ -144,8 +154,11 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   <section id="nouvelles" class="news" aria-labelledby="news-title">
     <div class="wrap">
       <header class="section-head row" data-reveal>
-        <h2 id="news-title"><span class="kicker" aria-hidden="true">04</span>{s.newsTitle}</h2>
-        <a class="all" href={url(routes.news[lang])}>{s.newsAll}</a>
+        <h2 id="news-title"><span class="kicker eyebrow" aria-hidden="true">04</span>{s.newsTitle}</h2>
+        <a class="all" href={url(routes.news[lang])}>
+          {s.newsAll}
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
       </header>
       {
         news.length > 0 ? (
@@ -166,7 +179,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
       <section id="clients" class="clients" aria-labelledby="clients-title">
         <div class="wrap clients-grid">
           <header class="clients-head" data-reveal>
-            <h2 id="clients-title"><span class="kicker" aria-hidden="true">05</span>{s.clientsTitle}</h2>
+            <h2 id="clients-title"><span class="kicker eyebrow" aria-hidden="true">05</span>{s.clientsTitle}</h2>
             <p>{s.clientsIntro}</p>
           </header>
           <ul class="logo-grid">
@@ -201,8 +214,10 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   }
 
   <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid" data-reveal>
+    <div class="wrap">
+      <div class="contact-card" data-reveal>
       <div>
+        <p class="eyebrow">{s.nav.contact}</p>
         <h2 id="contact-title">{t(home.contact.title, lang)}</h2>
         <p>{t(home.contact.body, lang)}</p>
       </div>
@@ -221,6 +236,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
             </a>
           )
         }
+      </div>
       </div>
     </div>
   </section>
@@ -250,41 +266,64 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     white-space: nowrap;
   }
   section {
-    padding-block: clamp(4rem, 9vw, 7rem);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
   }
   .section-head {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.875rem;
     max-width: 40rem;
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
   }
   .section-head p {
-    color: var(--muted);
+    color: var(--muted-foreground);
     font-size: var(--step-1);
-    line-height: 1.5;
   }
   .section-head.row {
     max-width: none;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: end;
     gap: 1rem;
   }
   .all {
-    color: var(--green);
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
     text-underline-offset: 4px;
+    border-radius: 4px;
+  }
+  .all svg {
+    color: var(--primary-text);
+  }
+  .all:hover {
+    text-decoration-color: var(--primary-text);
+  }
+  /* Section number over its heading: 01 ── */
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+  .kicker::after {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: var(--border-strong);
   }
 
-  /* Hero */
+  /* Hero: Talent's drawing-paper dots and green wash, running up under the see-through header */
   .hero {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
-    border-bottom: 1px solid var(--rule);
+    overflow-x: clip;
+    margin-top: -60px;
+    padding-block: calc(60px + clamp(2.5rem, 6vw, 5rem)) clamp(3rem, 7vw, 5.5rem);
   }
-  /* Court-line grid fading out from a green glow behind the product mockups */
   .hero::before,
   .hero::after {
     content: '';
@@ -294,84 +333,43 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     pointer-events: none;
   }
   .hero::before {
-    background:
-      linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 64px 64px,
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 64px 64px;
-    opacity: 0.45;
-    mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, #000 10%, transparent 70%);
+    background-image: radial-gradient(color-mix(in oklch, var(--subtle) 50%, transparent) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 60% 80% at 20% 0, #000 20%, transparent 70%);
   }
   .hero::after {
-    background:
-      radial-gradient(40rem 28rem at 78% 40%, rgba(34, 210, 75, 0.18), transparent 65%),
-      radial-gradient(30rem 24rem at 10% 100%, rgba(80, 78, 140, 0.25), transparent 70%);
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    padding: 0.4rem 0.9rem 0.4rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
-    font-size: var(--step--1);
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 4px var(--green-soft);
+    background: radial-gradient(ellipse 50% 70% at 78% 45%, var(--hero-glow), transparent);
   }
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 6vw, 5rem);
+    gap: clamp(2rem, 6vw, 4.5rem);
     align-items: center;
+  }
+  .hero-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.125rem;
   }
   .hero h1 {
     font-size: var(--step-4);
-    letter-spacing: -0.01em;
-    max-width: 14ch;
+    max-width: 15ch;
   }
   .lede {
-    margin-top: 1.5rem;
     font-size: var(--step-1);
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: 34rem;
+    color: var(--muted-foreground);
+    max-width: 32rem;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 2.25rem;
+    margin-top: 0.875rem;
   }
   .hero-visual {
     justify-self: end;
     width: 100%;
     max-width: 36rem;
-  }
-  .kicker {
-    display: block;
-    margin-bottom: 0.9rem;
-    font-family: var(--font-body);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--green);
-  }
-  .kicker::after {
-    content: '';
-    display: inline-block;
-    vertical-align: middle;
-    width: 2.5rem;
-    height: 1px;
-    margin-left: 0.75rem;
-    background: currentColor;
   }
   @media (max-width: 860px) {
     .hero-grid {
@@ -383,14 +381,17 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   }
 
   /* About */
+  .about {
+    border-top: 1px solid var(--border);
+  }
   .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 2rem 4rem;
+    gap: 1.5rem 4rem;
   }
   .about-body {
     font-size: var(--step-1);
-    line-height: 1.55;
+    line-height: 1.6;
   }
   .facts {
     display: flex;
@@ -404,15 +405,18 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
   }
   .facts dd {
     margin: 0;
-    font-family: var(--font-display);
-    font-stretch: 78%;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.03em;
     font-size: var(--step-3);
-    color: var(--green);
+    font-variant-numeric: tabular-nums;
   }
   .facts dt {
-    color: var(--muted);
-    font-size: var(--step--1);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
   @media (max-width: 760px) {
     .about-grid {
@@ -420,9 +424,20 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     }
   }
 
+  /* Shared card look: Talent's Card (white on the canvas, hairline ring, 16px corners) */
+  .solution-list li,
+  .product,
+  .tile,
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--ring-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
   /* Solutions */
   .solutions {
-    background: var(--court-deep);
+    border-top: 1px solid var(--border);
   }
   .solution-list {
     list-style: none;
@@ -430,7 +445,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 0.875rem;
   }
   /* Never leave a card alone on a row: 4 → 4 cols; 5–6 → rows of 3 (+2 wide) */
   @media (min-width: 1041px) {
@@ -458,124 +473,135 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     }
   }
   .solution-list li {
-    position: relative;
-    padding: 1.75rem 1.5rem 1.9rem;
+    padding: 1.5rem;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.5rem;
     align-content: start;
-    border-radius: 16px;
-    border: 1px solid var(--rule);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 70%);
-    transition: border-color 0.2s, transform 0.25s ease-out, background-color 0.2s;
+    transition: border-color 0.2s;
   }
   .solution-list li:hover {
-    border-color: rgba(34, 210, 75, 0.45);
-    transform: translateY(-3px);
+    border-color: var(--primary-line);
   }
   .solution-icon {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: 0.5rem;
-    border-radius: 12px;
-    background: var(--green-soft);
-    color: var(--green);
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.75rem;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+  }
+  .solution-icon :global(svg) {
+    width: 22px;
+    height: 22px;
   }
   .solution-list h3 {
     font-size: var(--step-1);
-    font-stretch: 90%;
+    font-weight: 500;
   }
   .solution-list p {
-    color: var(--muted);
-    font-size: 0.98rem;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
   }
 
   /* Products */
+  .products {
+    border-top: 1px solid var(--border);
+  }
+  /* A dimension line over the cards, as on a court plan: ├── 2 platforms ──┤ */
+  .measure {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .measure span {
+    flex: 1;
+    height: 9px;
+    border-inline: 1px solid var(--border-strong);
+    background: linear-gradient(var(--border-strong), var(--border-strong)) center / 100% 1px no-repeat;
+  }
   .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 1.5rem;
+    gap: 0.875rem;
   }
   .product {
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    background:
-      radial-gradient(28rem 16rem at 100% 0%, rgba(34, 210, 75, 0.12), transparent 70%),
-      var(--court-raised);
-    border-radius: 20px;
-    border: 1px solid var(--rule);
-    transition: border-color 0.2s, transform 0.25s ease-out, box-shadow 0.25s;
-  }
-  /* Green accent line along the top edge */
-  .product::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: linear-gradient(90deg, var(--green), transparent 80%);
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background-image: radial-gradient(circle 260px at calc(100% - 30px) 30px, var(--hero-glow), transparent);
+    transition: border-color 0.2s;
   }
   .product:hover {
-    border-color: rgba(34, 210, 75, 0.4);
-    transform: translateY(-4px);
-    box-shadow: 0 24px 60px -30px rgba(34, 210, 75, 0.45);
+    border-color: var(--primary-line);
   }
   .product-top {
     display: flex;
-    gap: 1rem;
+    gap: 0.875rem;
     align-items: center;
   }
   .product-top img {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--ring-card);
   }
   .audience {
-    color: var(--green);
-    font-size: var(--step--1);
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-text);
   }
   .product h3 {
+    margin-top: 0.125rem;
     font-size: var(--step-2);
   }
   .tagline {
-    font-family: var(--font-display);
-    font-stretch: 85%;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-weight: 500;
     font-size: var(--step-1);
-    line-height: 1.3;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
   }
   .desc {
-    color: var(--muted);
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
   }
   .features {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 1rem 0 0;
+    border-top: 1px dashed var(--border-strong);
     display: grid;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
   .features li {
-    position: relative;
-    padding-left: 1.6rem;
-    font-size: 0.98rem;
+    display: flex;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
   }
-  .features li::before {
-    content: '';
-    position: absolute;
-    left: 0.15rem;
-    top: 0.42em;
-    width: 0.7rem;
-    height: 0.7rem;
-    border: 2.5px solid var(--green);
-    border-radius: 50%;
+  .features svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.2em;
+    color: var(--primary-text);
   }
   .product-actions {
     margin-top: auto;
+    padding-top: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -591,13 +617,13 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     border-radius: 12px;
     background: #000;
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid oklch(1 0 0 / 25%);
     text-decoration: none;
-    transition: border-color 0.15s, background-color 0.15s;
+    transition: background-color 0.2s, border-color 0.2s;
   }
   .appstore:hover {
-    border-color: #fff;
-    background: #111;
+    background: #18181b;
+    border-color: oklch(1 0 0 / 50%);
   }
   .appstore-text {
     display: grid;
@@ -615,7 +641,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
 
   /* News */
   .news {
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border);
   }
   .news-list {
     list-style: none;
@@ -623,28 +649,23 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     padding: 0;
   }
   .empty {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
-  /* Clients: stays on the dark theme; logos sit in tiles so any colour reads */
+  /* Clients */
   .clients {
-    position: relative;
-    background:
-      radial-gradient(36rem 20rem at 85% 50%, rgba(34, 210, 75, 0.08), transparent 70%),
-      var(--court-deep);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border);
   }
   .clients-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 2.5rem 4rem;
+    gap: 2rem 4rem;
     align-items: center;
   }
   .clients-head p {
-    margin-top: 1rem;
-    color: var(--muted);
+    margin-top: 0.875rem;
+    color: var(--muted-foreground);
     font-size: var(--step-1);
-    line-height: 1.5;
     max-width: 28rem;
   }
   .logo-grid {
@@ -653,31 +674,31 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
+    gap: 0.875rem;
   }
   .tile {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    min-height: 6.5rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: 16px;
-    border: 1px solid var(--rule);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    gap: 1rem;
+    min-height: 5.5rem;
+    padding: 1rem 1.25rem;
     text-decoration: none;
-    transition: border-color 0.2s, transform 0.25s ease-out;
+    transition: border-color 0.2s;
   }
   a.tile:hover {
-    border-color: rgba(34, 210, 75, 0.45);
-    transform: translateY(-3px);
+    border-color: var(--primary-line);
   }
+  /* Logos sit on white in both schemes, so any colour reads */
   .logo-box {
     flex: none;
     display: grid;
     place-items: center;
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.375rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--ring-card);
   }
   .logo-box img {
     max-width: 100%;
@@ -689,28 +710,26 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     place-items: center;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
-    background: var(--green-soft);
-    color: var(--green);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.4rem;
+    color: oklch(0.5 0.154 150.069);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
   }
   .client-name {
-    font-family: var(--font-display);
-    font-stretch: 85%;
-    font-weight: 650;
+    font-family: var(--font-heading);
+    font-weight: 500;
     font-size: var(--step-1);
-    line-height: 1.15;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   .ext {
     margin-left: auto;
     align-self: flex-start;
-    color: var(--muted);
+    color: var(--muted-foreground);
     transition: color 0.2s, translate 0.2s;
   }
   a.tile:hover .ext {
-    color: var(--green);
+    color: var(--primary-text);
     translate: 2px -2px;
   }
   @media (max-width: 760px) {
@@ -719,64 +738,44 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     }
   }
 
-  /* Contact */
+  /* Contact: a card with Talent's dots and wash, closing the page */
   .contact {
+    padding-top: 0;
+  }
+  .contact-card {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: var(--green);
-    color: var(--green-ink);
-  }
-  /* Faint court lines: half court with attack line */
-  .contact::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    right: -10rem;
-    width: 34rem;
-    height: 17rem;
-    translate: 0 -50%;
-    border: 2px solid rgba(6, 33, 15, 0.1);
-    background: linear-gradient(90deg, transparent calc(33% - 1px), rgba(6, 33, 15, 0.1) calc(33% - 1px) calc(33% + 1px), transparent calc(33% + 1px));
-  }
-  @media (max-width: 1100px) {
-    .contact::before { display: none; }
-  }
-  .contact-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: end;
     gap: 2rem;
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 120% at 100% 100%, var(--hero-glow), transparent),
+      radial-gradient(color-mix(in oklch, var(--subtle) 45%, transparent) 1px, transparent 1.2px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(90deg, transparent 30%, #000);
+  }
+  .contact-card > div:first-child {
+    display: grid;
+    gap: 0.875rem;
   }
   .contact h2 {
-    font-size: var(--step-3);
     max-width: 18ch;
   }
-  .contact p {
-    margin-top: 1rem;
+  .contact p:not(.eyebrow) {
     font-size: var(--step-1);
+    color: var(--muted-foreground);
     max-width: 34rem;
   }
   .contact .actions {
     margin-top: 0;
-  }
-  .contact .btn-primary {
-    background: var(--court);
-    color: var(--line);
-  }
-  .contact .btn-primary:hover {
-    background: #000;
-  }
-  .contact .btn-ghost {
-    border-color: rgba(6, 33, 15, 0.35);
-    color: var(--green-ink);
-  }
-  .contact .btn-ghost:hover {
-    border-color: var(--green-ink);
-  }
-  .contact :focus-visible {
-    outline-color: var(--court);
   }
 </style>
