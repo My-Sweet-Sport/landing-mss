@@ -49,23 +49,34 @@ const title = t(n.title, lang);
     padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 9vw, 7rem);
   }
   .back {
-    color: var(--muted);
+    color: var(--muted-foreground);
     font-size: var(--step--1);
     text-underline-offset: 4px;
   }
   .back:hover {
-    color: var(--line);
+    color: var(--foreground);
   }
   .meta {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 2rem;
-    color: var(--muted);
-    font-size: var(--step--1);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
   .cat {
-    color: var(--green);
-    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
   }
   h1 {
     font-size: var(--step-3);
@@ -74,13 +85,14 @@ const title = t(n.title, lang);
   .summary {
     margin-top: 1.25rem;
     font-size: var(--step-1);
-    color: var(--line);
+    color: var(--foreground);
     line-height: 1.5;
   }
   .cover {
     width: 100%;
     margin-top: 2rem;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px var(--ring-card);
   }
   .prose {
     margin-top: 2rem;

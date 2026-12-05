@@ -125,7 +125,7 @@ const zones = [4, 3, 2, 5, 6, 1];
     /* All sizes below are in cqw so the whole scene scales as one picture */
   }
 
-  /* Talent console (Talent: dark, #18CF48, Inter + mono numbers) */
+  /* Talent console, in Talent's own colours: zinc, green, Inter + mono numbers. Dark here; light below. */
   .browser {
     position: absolute;
     top: 0;
@@ -452,6 +452,75 @@ const zones = [4, 3, 2, 5, 6, 1];
   .streak {
     color: #8a9c96;
     font-size: 1.3cqw;
+  }
+
+  /* On a light device the console is light, as Talent's is. (The Go app is dark only.) */
+  @media (prefers-color-scheme: light) {
+    .browser {
+      background: #fff;
+      border-color: oklch(0.141 0.005 285.823 / 10%);
+      box-shadow:
+        0 4cqw 10cqw -4cqw oklch(0.141 0.005 285.823 / 22%),
+        0 0 0 1px oklch(0.141 0.005 285.823 / 4%);
+    }
+    .chrome {
+      background: #f4f4f5;
+      border-bottom-color: #e4e4e7;
+    }
+    .dots i {
+      background: #d4d4d8;
+    }
+    .addr {
+      background: #fff;
+      color: #71717a;
+    }
+    .side {
+      background: #fafafa;
+      border-right-color: #e4e4e7;
+    }
+    .nav {
+      color: #71717a;
+    }
+    .nav.on {
+      background: #f4f4f5;
+      color: #18181b;
+    }
+    .eyebrow-s {
+      color: #15803d;
+    }
+    .h,
+    .v {
+      color: #18181b;
+    }
+    .stat {
+      background: #fff;
+      border-color: #e4e4e7;
+    }
+    .k,
+    .ps {
+      color: #71717a;
+    }
+    .table {
+      border-color: #e4e4e7;
+    }
+    .tr {
+      color: #27272a;
+    }
+    .tr + .tr {
+      border-top-color: #f4f4f5;
+    }
+    .av {
+      background: #f4f4f5;
+      color: #52525b;
+    }
+    .pill {
+      background: rgba(22, 163, 74, 0.1);
+      color: #15803d;
+    }
+    .pill.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #a16207;
+    }
   }
 
   /* Gentle float on the phone; global reduced-motion rule stops it */
