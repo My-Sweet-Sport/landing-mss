@@ -1,6 +1,6 @@
 {
   "name": "MySweetSport Talent",
-  "order": 1,
+  "order": 0,
   "icon": "/uploads/talent-icon.svg",
   "url": "https://talent.mysweetsport.com",
   "audience": { "fr": "Pour les fédérations et les programmes", "en": "For federations and programs" },

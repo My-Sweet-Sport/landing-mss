@@ -11,8 +11,8 @@
   },
   "hero": {
     "title": {
-      "fr": "On aide les athlètes à lire le jeu, et les organisations à trouver leurs talents.",
-      "en": "We help athletes read the game, and organizations find their talent."
+      "fr": "Vos camps d'identification, de l'inscription à la sélection.",
+      "en": "Your identification camps, from registration to selection."
     },
     "subtitle": {
       "fr": "MySweetSport conçoit des outils numériques pour le volleyball : de l'entraînement cognitif sur vidéo à la gestion des camps d'identification.",
@@ -37,14 +37,6 @@
     },
     "items": [
       {
-        "icon": "brain",
-        "title": { "fr": "Entraînement de la lecture de jeu", "en": "Game-reading training" },
-        "body": {
-          "fr": "Des séquences de vrais matchs, mises en pause au moment clé. L'athlète prédit la zone d'attaque et voit sa précision progresser.",
-          "en": "Real match footage, paused at the key moment. Athletes predict the attack zone and watch their accuracy improve."
-        }
-      },
-      {
         "icon": "users",
         "title": { "fr": "Gestion des inscriptions", "en": "Registration management" },
         "body": {
@@ -52,6 +44,7 @@
           "en": "A simple platform for camp registrations: online payment, parental consent and athlete records, all in one console."
         }
       },
+
       {
         "icon": "eye",
         "title": { "fr": "Détection de talent en sélection", "en": "Talent detection for selection" },
@@ -60,12 +53,22 @@
           "en": "Psychological tests and eye tracking on real match footage. Each athlete gets a profile, and staff compare candidates by position."
         }
       },
+
       {
         "icon": "chart",
         "title": { "fr": "Données de performance", "en": "Performance data" },
         "body": {
           "fr": "Intégration des mesures physiques et des tests pour suivre la progression de chaque athlète dans le temps.",
           "en": "Physical measurements and test results brought together to track each athlete's progress over time."
+        }
+      },
+
+      {
+        "icon": "brain",
+        "title": { "fr": "Entraînement de la lecture de jeu", "en": "Game-reading training" },
+        "body": {
+          "fr": "Des séquences de vrais matchs, mises en pause au moment clé. L'athlète prédit la zone d'attaque et voit sa précision progresser.",
+          "en": "Real match footage, paused at the key moment. Athletes predict the attack zone and watch their accuracy improve."
         }
       }
     ]

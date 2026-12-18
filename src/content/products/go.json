@@ -1,7 +1,7 @@
 {
   "name": "MySweetSport Go",
-  "order": 0,
-  "icon": "/uploads/go-icon.png",
+  "order": 1,
+  "icon": "/uploads/go-app-icon.png",
   "url": "https://app.mysweetsport.com",
   "appStoreUrl": "https://apps.apple.com/app/id6775648061",
   "audience": { "fr": "Pour les athlètes et les équipes", "en": "For athletes and teams" },

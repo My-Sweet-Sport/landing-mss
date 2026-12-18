@@ -140,6 +140,16 @@ p {
   text-wrap: pretty;
 }
 
+/* Browser surfaces in the palette, not the defaults */
+::selection {
+  background: color-mix(in oklch, var(--primary) 22%, transparent);
+}
+:root {
+  caret-color: var(--primary);
+  accent-color: var(--primary);
+  scrollbar-color: var(--border-strong) transparent;
+}
+
 :focus-visible {
   outline: 3px solid color-mix(in oklch, var(--subtle) 50%, transparent);
   outline-offset: 2px;
@@ -168,29 +178,24 @@ p {
   top: 1rem;
 }
 
-/* The mono label over a heading: INSCRIPTION · VOLLEYBALL */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary-text);
-}
-
 /* The logo for the theme showing: navy on light, white on dark. (Without scripts, the device's.) */
 .logo-dark,
-[data-theme='dark'] .logo-light {
+.shot-dark,
+[data-theme='dark'] .logo-light,
+[data-theme='dark'] .shot-light {
   display: none;
 }
-[data-theme='dark'] .logo-dark {
+[data-theme='dark'] .logo-dark,
+[data-theme='dark'] .shot-dark {
   display: block;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .logo-light {
+  :root:not([data-theme]) .logo-light,
+  :root:not([data-theme]) .shot-light {
     display: none;
   }
-  :root:not([data-theme]) .logo-dark {
+  :root:not([data-theme]) .logo-dark,
+  :root:not([data-theme]) .shot-dark {
     display: block;
   }
 }
@@ -218,6 +223,10 @@ p {
   width: 1rem;
   height: 1rem;
   flex: none;
+  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover svg {
+  translate: 3px 0;
 }
 .btn-primary {
   background: var(--primary);
@@ -228,11 +237,15 @@ p {
 }
 .btn-ghost {
   border-color: var(--border);
-  background: color-mix(in oklch, var(--input) 30%, transparent);
+  /* frosted: blurs the hero's dot grid instead of letting it show through */
+  background: color-mix(in oklch, var(--background) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
   color: var(--foreground);
 }
 .btn-ghost:hover {
-  background: color-mix(in oklch, var(--input) 60%, transparent);
+  /* the hover tint sits on the frosted fill, so the dots stay hidden */
+  background-image: linear-gradient(color-mix(in oklch, var(--input) 60%, transparent));
   border-color: var(--border-strong);
 }
 
