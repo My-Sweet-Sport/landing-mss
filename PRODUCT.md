@@ -42,7 +42,7 @@ Visitors arrive from federation partnerships, word of mouth and the App Store li
 - Partnership with Volleyball Québec (`src/content/clients/volleyball-quebec.json`, news post 2026-11-11).
 - The two products and their feature lists (`src/content/products/`).
 - No figures, testimonials or case studies yet: do not invent any. The CMS `about.facts` field exists for real stats the team will add later.
-- Real app screenshots of Go and Talent will be supplied later; until then the hero uses drawn product mockups.
+- The hero shows real captures: Talent's dashboard from a local run on its seed data (fictional athletes and amounts), and a Go simulator screenshot. Never capture production Talent.
 
 ## Product Principles
 

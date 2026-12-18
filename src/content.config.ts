@@ -19,6 +19,8 @@ const settings = defineCollection({
       subtitle: i18n,
       primaryCta: i18n,
       secondaryCta: i18n,
+      // what the demo is (length, format), shown under the demo buttons
+      demoNote: i18n,
     }),
     about: z.object({
       title: i18n,
@@ -34,6 +36,9 @@ const settings = defineCollection({
       items: z.array(
         z.object({
           icon: z.string().default('play'),
+          phase: i18n,
+          // a product's file name (talent, go): the step links to that product's panel
+          product: z.string().optional().nullable(),
           title: i18n,
           body: i18n,
         }),
@@ -69,6 +74,8 @@ const products = defineCollection({
     features: z.array(i18n).optional().nullable(),
     cta: i18n,
     audience: i18n,
+    // show a Book a demo button in this product's panel
+    demo: z.boolean().default(false),
   }),
 });
 
@@ -92,6 +99,8 @@ const clients = defineCollection({
     name: z.string(),
     logo: z.string().optional().nullable(),
     url: optionalUrl,
+    // a news post's file name: the logo links to that post instead of the client's site
+    news: optionalUrl,
     order: z.number().default(0),
     visible: z.boolean().default(true),
   }),

@@ -1,10 +1,12 @@
 ---
 // Hero stage: real captures of both apps, no drawn approximations.
 // Talent: the console's Tableau de bord, shot from a local Talent run on its seed data (fictional
-// athletes and amounts), in the page's language and theme; under 640px, Talent's own mobile layout.
+// athletes and amounts), in the page's language and theme; up to 940px, Talent's own mobile layout,
+// shown as it looks scrolled: its sticky header bar over the tabs and the first two cards.
 // Go: a simulator capture from the Go repo's store-screenshots/ui (English UI only).
 // To refresh: run Talent locally (its README), sign in as the seed admin, and capture /console/dashboard
-// at 1440×860 and 400×760 (cropped to 670, under the Gross revenue card), 2x, light and dark, FR and EN.
+// at 1440×860 and 400×760, 2x, light and dark, FR and EN; for mobile, keep the top 64px (the header bar)
+// and css rows 205-670 (tabs to the end of the Gross revenue card): 400×529.
 import { getImage, Image } from 'astro:assets';
 import goScreen from '../assets/go-training-reveal.png';
 import frLight from '../assets/talent/dashboard-fr-light.png';
@@ -15,16 +17,17 @@ import mFrLight from '../assets/talent/dashboard-mobile-fr-light.png';
 import mFrDark from '../assets/talent/dashboard-mobile-fr-dark.png';
 import mEnLight from '../assets/talent/dashboard-mobile-en-light.png';
 import mEnDark from '../assets/talent/dashboard-mobile-en-dark.png';
-import type { Lang } from '../lib/i18n';
+import { ui, url, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
+const s = ui[lang];
 const L = fr
-  ? { label: 'Tableau de bord de la console MySweetSport Talent, et MySweetSport Go sur iPhone' }
-  : { label: 'The MySweetSport Talent console dashboard, and MySweetSport Go on iPhone' };
+  ? { label: 'Tableau de bord de la console MySweetSport Talent' }
+  : { label: 'The MySweetSport Talent console dashboard' };
 
 const shots = fr
   ? { light: [frLight, mFrLight], dark: [frDark, mFrDark] }
@@ -39,15 +42,15 @@ const pictures = await Promise.all(
 );
 ---
 
-<div class="stage" role="img" aria-label={L.label}>
-  <div class="browser" aria-hidden="true">
+<div class="stage">
+  <div class="browser" role="img" aria-label={L.label}>
     <div class="chrome">
       <span class="dots"><i></i><i></i><i></i></span>
     </div>
     {
       pictures.map(({ theme, d, m }) => (
         <picture class:list={['shot', `shot-${theme}`]}>
-          <source media="(max-width: 640px)" srcset={m.srcSet.attribute} sizes="100vw" width="400" height="670" />
+          <source media="(max-width: 940px)" srcset={m.srcSet.attribute} sizes="min(100vw, 26rem)" width="400" height="529" />
           <img
             src={d.src}
             srcset={d.srcSet.attribute}
@@ -62,6 +65,11 @@ const pictures = await Promise.all(
       ))
     }
   </div>
+
+  <a class="go-strip" href="#produit-go">
+    <img src={url('/uploads/go-app-icon.png')} alt="" width="28" height="28" loading="lazy" />
+    {s.goStrip}
+  </a>
 
   <div class="phone" aria-hidden="true">
     <div class="frame">
@@ -154,10 +162,38 @@ const pictures = await Promise.all(
       margin-bottom: 3.5rem;
     }
   }
-  /* Under 940px the capture is too small for a phone over it */
+  /* The Go phone's stand-in where there is no room for it: a line to Go's panel */
+  .go-strip {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-align: start;
+    text-decoration: none;
+  }
+  .go-strip img {
+    flex: none;
+    border-radius: 7px;
+  }
+  .go-strip:hover {
+    color: var(--foreground);
+  }
+  /* Up to 940px the desktop capture would shrink to unreadable text: Talent's mobile layout
+     shows instead, in a window its own width, and Go becomes a line under it */
   @media (max-width: 940px) {
     .phone {
       display: none;
+    }
+    .browser {
+      max-width: 26rem;
+      margin-inline: auto;
+    }
+    .go-strip {
+      display: flex;
     }
   }
 </style>

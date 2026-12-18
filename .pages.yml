@@ -122,6 +122,9 @@ content:
   - name: url
     label: Site web / Website
     type: string
+  - name: news
+    label: Nouvelle liée (nom du fichier, sans .json) / Linked news post (file name, without .json)
+    type: string
   - name: order
     label: Ordre / Order
     type: number
@@ -214,6 +217,10 @@ content:
       type: string
     name: cta
     label: Texte du bouton / Button label
+  - name: demo
+    label: Bouton de démo dans le panneau / Demo button in the panel
+    type: boolean
+    default: false
 - name: home
   label: Page d'accueil / Home page
   type: file
@@ -264,6 +271,16 @@ content:
         type: string
       name: secondaryCta
       label: Bouton démo / Demo button
+    - type: object
+      fields:
+      - name: fr
+        label: Français
+        type: string
+      - name: en
+        label: English
+        type: string
+      name: demoNote
+      label: Précision sous les boutons démo / Note under the demo buttons
   - name: about
     label: Qui sommes-nous / About
     type: object
@@ -348,6 +365,23 @@ content:
           - handshake
           - target
           - play
+      - type: object
+        fields:
+        - name: fr
+          label: Français
+          type: string
+        - name: en
+          label: English
+          type: string
+        name: phase
+        label: Étape du camp / Camp phase
+      - name: product
+        label: Produit lié / Linked product
+        type: select
+        options:
+          values:
+          - talent
+          - go
       - type: object
         fields:
         - name: fr

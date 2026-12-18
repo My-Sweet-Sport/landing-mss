@@ -22,7 +22,7 @@ const news = (await getCollection('news', (e) => !e.data.draft)).sort(
       news.length ? (
         <ul>
           {news.map((n) => (
-            <NewsRow entry={n} lang={lang} />
+            <NewsRow entry={n} lang={lang} level={2} />
           ))}
         </ul>
       ) : (

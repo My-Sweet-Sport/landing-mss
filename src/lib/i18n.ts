@@ -50,9 +50,10 @@ export const ui = {
     switchLangCode: 'EN',
     theme: { label: 'Thème de couleur', light: 'Clair', dark: 'Sombre', system: 'Automatique' },
     productsTitle: 'Nos produits',
-    productsIntro: 'Deux plateformes, un même objectif : faire progresser les athlètes.',
+    productsIntro: 'Talent organise vos camps ; Go entraîne vos athlètes entre deux.',
     stepsLabel: 'Nos solutions, étape par étape',
-    phases: ['Avant le camp', 'Jour du camp', 'Après le camp', "Toute l'année"] as readonly string[],
+    inProduct: (name: string) => `Dans ${name}`,
+    goStrip: 'Et MySweetSport Go, pour entraîner la lecture de jeu sur iPhone',
     demoShort: 'Démo',
     newsTitle: 'Nouvelles',
     newsAll: 'Toutes les nouvelles',
@@ -61,8 +62,11 @@ export const ui = {
     readMore: 'Lire la suite',
     externalLink: 'Voir le lien',
     clientsTitle: 'Ils nous font confiance',
-    clientsIntro: 'Les fédérations et organisations qui utilisent nos outils sur le terrain.',
-    emailUs: 'Nous écrire',
+    clientsIntro: (n: number) =>
+      n > 1
+        ? 'Les fédérations et organisations qui utilisent nos outils sur le terrain.'
+        : "L'organisation qui utilise déjà nos outils sur le terrain.",
+    orWrite: 'Ou écrivez-nous à',
     bookDemo: 'Réserver une démo',
     appStore: { small: 'Télécharger dans', big: "l'App Store" },
     categories: { partnership: 'Partenariat', product: 'Produit', event: 'Événement', company: 'Entreprise' },
@@ -76,9 +80,10 @@ export const ui = {
     switchLangCode: 'FR',
     theme: { label: 'Color theme', light: 'Light', dark: 'Dark', system: 'Auto' },
     productsTitle: 'Our products',
-    productsIntro: 'Two platforms, one goal: helping athletes improve.',
+    productsIntro: 'Talent runs your camps; Go trains your athletes in between.',
     stepsLabel: 'Our solutions, step by step',
-    phases: ['Before camp', 'Camp day', 'After camp', 'All year'] as readonly string[],
+    inProduct: (name: string) => `In ${name}`,
+    goStrip: 'And MySweetSport Go, to train game reading on iPhone',
     demoShort: 'Demo',
     newsTitle: 'News',
     newsAll: 'All news',
@@ -87,8 +92,11 @@ export const ui = {
     readMore: 'Read more',
     externalLink: 'View link',
     clientsTitle: 'Trusted by',
-    clientsIntro: 'The federations and organizations using our tools on the court.',
-    emailUs: 'Email us',
+    clientsIntro: (n: number) =>
+      n > 1
+        ? 'The federations and organizations using our tools on the court.'
+        : 'The organization already using our tools on the court.',
+    orWrite: 'Or write to',
     bookDemo: 'Book a demo',
     appStore: { small: 'Download on the', big: 'App Store' },
     categories: { partnership: 'Partnership', product: 'Product', event: 'Event', company: 'Company' },

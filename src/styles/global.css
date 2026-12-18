@@ -29,7 +29,7 @@
   --primary-hover: light-dark(oklch(0.47 0.14 150.069), oklch(0.5 0.13 151.328));
   --primary-foreground: oklch(0.982 0.018 155.826);
   /* Green for text and icons: darker than the button green on light, lighter on dark. */
-  --primary-text: light-dark(oklch(0.5 0.154 150.069), oklch(0.78 0.19 150));
+  --primary-text: light-dark(oklch(0.48 0.15 150.069), oklch(0.78 0.19 150));
   --primary-soft: light-dark(oklch(0.527 0.154 150.069 / 10%), oklch(0.723 0.219 149.579 / 14%));
   --primary-line: light-dark(oklch(0.527 0.154 150.069 / 40%), oklch(0.723 0.219 149.579 / 40%));
   --hero-glow: light-dark(oklch(0.723 0.219 149.579 / 14%), oklch(0.723 0.219 149.579 / 12%));
@@ -150,8 +150,9 @@ p {
   scrollbar-color: var(--border-strong) transparent;
 }
 
+/* solid foreground ink: at least 3:1 against every surface, the green buttons included */
 :focus-visible {
-  outline: 3px solid color-mix(in oklch, var(--subtle) 50%, transparent);
+  outline: 2px solid var(--foreground);
   outline-offset: 2px;
   border-radius: 6px;
 }
