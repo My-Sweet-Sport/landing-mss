@@ -45,7 +45,7 @@ Content lives in `src/content/` as JSON (and `pages/privacy.md`). Its schema is
 ```
 src/
   content/       settings/home.json, products/, news/, clients/, pages/
-  components/    Home, Court (hero diagram), NewsRow, NewsIndex, NewsArticle, Icon
+  components/    Home, HeroDevices (hero: real Talent and Go captures), NewsRow, NewsIndex, NewsArticle, Icon
   layouts/       Base.astro (header, footer, meta)
   lib/i18n.ts    UI strings, language fallback, routes
   pages/         / and /en/, /nouvelles/ and /en/news/, /privacy, /support, 404

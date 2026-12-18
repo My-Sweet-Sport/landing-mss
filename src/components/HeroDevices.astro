@@ -1,536 +1,199 @@
 ---
-// Hero visual: the Talent console in a browser window, with Go on an iPhone in front.
-// Built in HTML from each app's own colours so it stays sharp and light.
-// shortcut: these are drawn mockups, not screenshots; swap in real captures when there are some.
-import type { Lang } from '../lib/i18n';
+// Hero stage: real captures of both apps, no drawn approximations.
+// Talent: the console's Tableau de bord, shot from a local Talent run on its seed data (fictional
+// athletes and amounts), in the page's language and theme; up to 940px, Talent's own mobile layout,
+// shown as it looks scrolled: its sticky header bar over the tabs and the first two cards.
+// Go: a simulator capture from the Go repo's store-screenshots/ui (English UI only).
+// To refresh: run Talent locally (its README), sign in as the seed admin, and capture /console/dashboard
+// at 1440×860 and 400×760, 2x, light and dark, FR and EN; for mobile, keep the top 64px (the header bar)
+// and css rows 205-670 (tabs to the end of the Gross revenue card): 400×529.
+import { getImage, Image } from 'astro:assets';
+import goScreen from '../assets/go-training-reveal.png';
+import frLight from '../assets/talent/dashboard-fr-light.png';
+import frDark from '../assets/talent/dashboard-fr-dark.png';
+import enLight from '../assets/talent/dashboard-en-light.png';
+import enDark from '../assets/talent/dashboard-en-dark.png';
+import mFrLight from '../assets/talent/dashboard-mobile-fr-light.png';
+import mFrDark from '../assets/talent/dashboard-mobile-fr-dark.png';
+import mEnLight from '../assets/talent/dashboard-mobile-en-light.png';
+import mEnDark from '../assets/talent/dashboard-mobile-en-dark.png';
+import { ui, url, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
+const s = ui[lang];
 const L = fr
-  ? {
-      label: 'Aperçu de MySweetSport Go sur iPhone et de la console MySweetSport Talent',
-      nav: ['Événements', 'Inscriptions', 'Athlètes', 'Clubs'],
-      title: 'Inscriptions',
-      event: 'Camp d’identification U17',
-      stats: [['Inscrits', '48'], ['Payées', '45'], ['Consentements', '100 %']],
-      paid: 'Payé',
-      pending: 'En attente',
-      drill: 'Défense · lecture',
-      question: 'Où va tomber le ballon?',
-      correct: 'Bonne zone',
-      accuracy: 'Précision',
-      streak: '12 jours',
-    }
-  : {
-      label: 'Preview of MySweetSport Go on iPhone and the MySweetSport Talent console',
-      nav: ['Events', 'Registrations', 'Athletes', 'Clubs'],
-      title: 'Registrations',
-      event: 'U17 identification camp',
-      stats: [['Registered', '48'], ['Paid', '45'], ['Consent', '100%']],
-      paid: 'Paid',
-      pending: 'Pending',
-      drill: 'Defence · reading',
-      question: 'Where will the ball land?',
-      correct: 'Right zone',
-      accuracy: 'Accuracy',
-      streak: '12 days',
-    };
-const pos = fr ? ['Passeur', 'Libéro', 'Central', 'Attaquant'] : ['Setter', 'Libero', 'Middle', 'Outside'];
-const rows = [
-  ['LG', 'L. Gagnon', pos[0], true],
-  ['ÉR', 'É. Roy', pos[1], true],
-  ['MC', 'M. Côté', pos[2], false],
-  ['SB', 'S. Bouchard', pos[3], true],
-] as const;
-// Court zones as seen from the back line: front row 4-3-2, back row 5-6-1
-const zones = [4, 3, 2, 5, 6, 1];
+  ? { label: 'Tableau de bord de la console MySweetSport Talent' }
+  : { label: 'The MySweetSport Talent console dashboard' };
+
+const shots = fr
+  ? { light: [frLight, mFrLight], dark: [frDark, mFrDark] }
+  : { light: [enLight, mEnLight], dark: [enDark, mEnDark] };
+const pictures = await Promise.all(
+  (['light', 'dark'] as const).map(async (theme) => {
+    const [desk, mob] = shots[theme];
+    const d = await getImage({ src: desk, widths: [1000, 1440, 2000], format: 'webp' });
+    const m = await getImage({ src: mob, widths: [400, 800], format: 'webp' });
+    return { theme, d, m };
+  }),
+);
 ---
 
-<div class="devices" role="img" aria-label={L.label}>
-  <div class="browser" aria-hidden="true">
+<div class="stage">
+  <div class="browser" role="img" aria-label={L.label}>
     <div class="chrome">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="addr">talent.mysweetsport.com/console</span>
     </div>
-    <div class="console">
-      <aside class="side">
-        <span class="brandmark"></span>
-        {L.nav.map((n, i) => <span class:list={['nav', { on: i === 1 }]}>{n}</span>)}
-      </aside>
-      <div class="main">
-        <p class="eyebrow-s">{L.event}</p>
-        <p class="h">{L.title}</p>
-        <div class="stats">
-          {
-            L.stats.map(([k, v]) => (
-              <div class="stat">
-                <span class="k">{k}</span>
-                <span class="v">{v}</span>
-              </div>
-            ))
-          }
-        </div>
-        <div class="table">
-          {
-            rows.map(([ini, name, pos, paid]) => (
-              <div class="tr">
-                <span class="av">{ini}</span>
-                <span class="nm">{name}</span>
-                <span class="ps">{pos}</span>
-                <span class:list={['pill', { warn: !paid }]}>{paid ? L.paid : L.pending}</span>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
+    {
+      pictures.map(({ theme, d, m }) => (
+        <picture class:list={['shot', `shot-${theme}`]}>
+          <source media="(max-width: 940px)" srcset={m.srcSet.attribute} sizes="min(100vw, 26rem)" width="400" height="529" />
+          <img
+            src={d.src}
+            srcset={d.srcSet.attribute}
+            sizes="(max-width: 1100px) 100vw, 64rem"
+            width="1440"
+            height="860"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      ))
+    }
   </div>
 
+  <a class="go-strip" href="#produit-go">
+    <img src={url('/uploads/go-app-icon.png')} alt="" width="28" height="28" loading="lazy" />
+    {s.goStrip}
+  </a>
+
   <div class="phone" aria-hidden="true">
-    <div class="screen">
-      <span class="island"></span>
-      <p class="drill">{L.drill}</p>
-      <div class="clip">
-        <span class="net"></span>
-        <span class="ball"></span>
-        <span class="pause"><i></i><i></i></span>
-      </div>
-      <p class="q">{L.question}</p>
-      <div class="zones">
-        {zones.map((z) => <span class:list={['z', { pick: z === 5 }]}>{z}</span>)}
-      </div>
-      <p class="ok"><span class="check"></span>{L.correct}</p>
-      <div class="acc">
-        <div class="acc-top">
-          <span>{L.accuracy}</span>
-          <strong>73%</strong>
-        </div>
-        <span class="bar"><i></i></span>
-        <span class="streak">{L.streak}</span>
+    <div class="frame">
+      <div class="screen">
+        <Image src={goScreen} alt="" widths={[300, 600]} sizes="11rem" loading="lazy" />
       </div>
     </div>
   </div>
 </div>
 
 <style>
-  .devices {
+  .stage {
     position: relative;
     width: 100%;
-    max-width: 36rem;
-    aspect-ratio: 36 / 27;
-    container-type: inline-size;
-    /* All sizes below are in cqw so the whole scene scales as one picture */
+    /* the frame around the capture, after Talent's own chrome colours */
+    --c-bg: light-dark(#fff, #0c0d10);
+    --c-chrome: light-dark(#f4f4f5, #16171c);
+    --c-line: light-dark(#e4e4e7, rgb(255 255 255 / 8%));
+    --c-mute: light-dark(#71717a, #8b8e99);
   }
 
-  /* Talent console, in Talent's own colours: zinc, green, Inter + mono numbers. Dark here; light below. */
   .browser {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 77%;
-    border-radius: 2.4cqw;
+    border-radius: 1rem;
     overflow: hidden;
-    background: #0c0d10;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--c-bg);
     box-shadow:
-      0 4cqw 10cqw -3cqw rgba(0, 0, 0, 0.75),
-      0 0 0 1px rgba(0, 0, 0, 0.4);
+      0 0 0 1px var(--ring-card),
+      0 2px 4px var(--shadow-soft),
+      0 40px 80px -40px var(--shadow-deep);
   }
+  /* a bare title bar: just the window controls, so the capture reads as the app itself */
   .chrome {
     display: flex;
     align-items: center;
-    gap: 2cqw;
-    padding: 1.5cqw 2cqw;
-    background: #16171c;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0.5rem 0.75rem;
+    background: var(--c-chrome);
+    border-bottom: 1px solid var(--c-line);
   }
   .dots {
     display: flex;
-    gap: 0.9cqw;
+    gap: 0.375rem;
   }
   .dots i {
-    width: 1.3cqw;
-    height: 1.3cqw;
+    width: 0.625rem;
+    height: 0.625rem;
     border-radius: 50%;
-    background: #3a3c45;
+    background: var(--c-line);
   }
-  .addr {
-    flex: 1;
-    padding: 0.6cqw 1.6cqw;
-    border-radius: 1cqw;
-    background: #0c0d10;
-    color: #8b8e99;
-    font-size: 1.55cqw;
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .console {
-    display: grid;
-    grid-template-columns: 22% 1fr;
-    min-height: 50cqw;
-  }
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6cqw;
-    padding: 2.2cqw 1.6cqw;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-    background: #101115;
-  }
-  .brandmark {
-    width: 3.4cqw;
-    height: 3.4cqw;
-    margin: 0 0 1.6cqw 0.6cqw;
-    border-radius: 0.9cqw;
-    background: #18cf48;
-  }
-  .nav {
-    padding: 0.9cqw 1.2cqw;
-    border-radius: 0.9cqw;
-    color: #8b8e99;
-    font-size: 1.6cqw;
-  }
-  .nav.on {
-    background: rgba(24, 207, 72, 0.12);
-    color: #e9eaee;
-  }
-  .main {
-    padding: 2.4cqw 2.6cqw;
-    min-width: 0;
-  }
-  .eyebrow-s {
-    color: #18cf48;
-    font-size: 1.45cqw;
-    font-weight: 600;
-  }
-  .h {
-    margin-top: 0.4cqw;
-    color: #f2f3f5;
-    font-size: 2.8cqw;
-    font-weight: 650;
-    line-height: 1.2;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2cqw;
-    margin-top: 2cqw;
-  }
-  .stat {
-    display: grid;
-    gap: 0.3cqw;
-    padding: 1.3cqw 1.5cqw;
-    border-radius: 1.2cqw;
-    background: #15161b;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-  }
-  .k {
-    color: #8b8e99;
-    font-size: 1.35cqw;
-    white-space: nowrap;
-  }
-  .v {
-    color: #f2f3f5;
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-    font-size: 2.6cqw;
-    font-weight: 600;
-    line-height: 1.1;
-  }
-  .table {
-    margin-top: 2cqw;
-    border-radius: 1.2cqw;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    overflow: hidden;
-  }
-  .tr {
-    display: grid;
-    grid-template-columns: auto 1fr auto auto;
-    align-items: center;
-    gap: 1.4cqw;
-    padding: 1.1cqw 1.5cqw;
-    font-size: 1.5cqw;
-    color: #d6d8de;
-  }
-  .tr + .tr {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .av {
-    display: grid;
-    place-items: center;
-    width: 3cqw;
-    height: 3cqw;
-    border-radius: 50%;
-    background: #23252d;
-    color: #b8bbc5;
-    font-size: 1.15cqw;
-    font-weight: 600;
-  }
-  .nm {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .ps {
-    color: #8b8e99;
-  }
-  .pill {
-    padding: 0.35cqw 1.1cqw;
-    border-radius: 99px;
-    background: rgba(24, 207, 72, 0.14);
-    color: #4be274;
-    font-size: 1.3cqw;
-    font-weight: 600;
-  }
-  .pill.warn {
-    background: rgba(245, 180, 60, 0.14);
-    color: #f2bb54;
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  /* Go on iPhone (Go: #05070a ground, #5bff9f accent) */
+  /* Go hangs off the bottom-right corner, over the end of the To review list, never past the viewport */
   .phone {
+    container-type: inline-size;
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 30%;
-    aspect-ratio: 9 / 19.2;
-    padding: 1.1cqw;
-    border-radius: 6.2cqw;
+    right: calc(-1 * min(4rem, (100vw - 100%) / 2 - 1rem));
+    bottom: -3rem;
+    width: clamp(8rem, 17%, 10.5rem);
+    aspect-ratio: 100 / 209;
+  }
+  /* cqw on .phone's own box would measure the stage; the frame measures the phone */
+  .frame {
+    height: 100%;
+    padding: 3.6cqw;
+    border-radius: 20cqw;
     background: linear-gradient(150deg, #3a3b44, #15161b 40%, #26272e);
     box-shadow:
-      0 5cqw 10cqw -3cqw rgba(0, 0, 0, 0.8),
-      0 0 9cqw -2cqw rgba(91, 255, 159, 0.35);
+      0 30px 60px -20px rgb(0 0 0 / 55%),
+      0 0 0 1px rgb(0 0 0 / 30%);
   }
   .screen {
-    position: relative;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5cqw;
-    padding: 6.4cqw 2.4cqw 2.4cqw;
-    border-radius: 5.2cqw;
+    border-radius: 15cqw;
     overflow: hidden;
-    background: radial-gradient(120% 50% at 50% 0%, #0d2118, #05070a 70%);
-    color: #eafff2;
+    background: #09090b;
   }
-  .island {
-    position: absolute;
-    top: 1.6cqw;
-    left: 50%;
-    width: 9cqw;
-    height: 2.6cqw;
-    translate: -50% 0;
-    border-radius: 99px;
-    background: #000;
-  }
-  .drill {
-    color: #8fa8a0;
-    font-size: 1.5cqw;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  .clip {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    border-radius: 1.6cqw;
-    overflow: hidden;
-    background:
-      linear-gradient(180deg, rgba(5, 7, 10, 0) 40%, rgba(5, 7, 10, 0.7)),
-      linear-gradient(160deg, #2f4a5c 0%, #1d3140 45%, #8a5a3a 46%, #a06a44 100%);
-  }
-  .net {
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    top: 40%;
-    height: 0.5cqw;
-    background: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 1cqw 0 -0.1cqw rgba(255, 255, 255, 0.25);
-  }
-  .ball {
-    position: absolute;
-    left: 58%;
-    top: 16%;
-    width: 2.4cqw;
-    height: 2.4cqw;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff, #f1d35a 60%, #2f6fd1);
-  }
-  .pause {
-    position: absolute;
-    right: 1.4cqw;
-    bottom: 1.2cqw;
-    display: flex;
-    gap: 0.5cqw;
-  }
-  .pause i {
-    width: 0.7cqw;
-    height: 2.2cqw;
-    border-radius: 0.3cqw;
-    background: #fff;
-  }
-  .q {
-    font-size: 2.2cqw;
-    font-weight: 700;
-    line-height: 1.15;
-  }
-  .zones {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.8cqw;
-  }
-  .z {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1.15;
-    border-radius: 1.2cqw;
-    background: #0e1317;
-    border: 1px solid rgba(91, 255, 159, 0.12);
-    color: #8a9c96;
-    font-size: 1.9cqw;
-    font-weight: 700;
-  }
-  .z.pick {
-    background: rgba(91, 255, 159, 0.18);
-    border-color: #5bff9f;
-    color: #5bff9f;
-    box-shadow: 0 0 3cqw -0.5cqw rgba(91, 255, 159, 0.6);
-  }
-  .ok {
-    display: flex;
-    align-items: center;
-    gap: 0.9cqw;
-    color: #5bff9f;
-    font-size: 1.6cqw;
-    font-weight: 700;
-  }
-  .check {
-    width: 2.2cqw;
-    height: 2.2cqw;
-    border-radius: 50%;
-    background:
-      no-repeat center / 60% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304140a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E"),
-      #5bff9f;
-  }
-  .acc {
-    margin-top: auto;
-    display: grid;
-    gap: 0.8cqw;
-    padding: 1.6cqw;
-    border-radius: 1.6cqw;
-    background: linear-gradient(180deg, #1b2226, #12181c);
-    border: 1px solid rgba(91, 255, 159, 0.16);
-  }
-  .acc-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    color: #8fa8a0;
-    font-size: 1.45cqw;
-  }
-  .acc-top strong {
-    color: #5bff9f;
-    font-size: 3cqw;
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  }
-  .bar {
-    height: 0.8cqw;
-    border-radius: 99px;
-    background: #080d10;
-    overflow: hidden;
-  }
-  .bar i {
+  .screen :global(img) {
     display: block;
-    width: 73%;
+    width: 100%;
     height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #7cf5b0, #5bff9f);
-  }
-  .streak {
-    color: #8a9c96;
-    font-size: 1.3cqw;
+    object-fit: cover;
   }
 
-  /* In the light theme the console is light, as Talent's is. (The Go app is dark only.) */
-  :global([data-theme='light']) .browser {
-    background: #fff;
-    border-color: oklch(0.141 0.005 285.823 / 10%);
-    box-shadow:
-      0 4cqw 10cqw -4cqw oklch(0.141 0.005 285.823 / 22%),
-      0 0 0 1px oklch(0.141 0.005 285.823 / 4%);
-  }
-  :global([data-theme='light']) .chrome {
-    background: #f4f4f5;
-    border-bottom-color: #e4e4e7;
-  }
-  :global([data-theme='light']) .dots i {
-    background: #d4d4d8;
-  }
-  :global([data-theme='light']) .addr {
-    background: #fff;
-    color: #71717a;
-  }
-  :global([data-theme='light']) .side {
-    background: #fafafa;
-    border-right-color: #e4e4e7;
-  }
-  :global([data-theme='light']) .nav {
-    color: #71717a;
-  }
-  :global([data-theme='light']) .nav.on {
-    background: #f4f4f5;
-    color: #18181b;
-  }
-  :global([data-theme='light']) .eyebrow-s {
-    color: #15803d;
-  }
-  :global([data-theme='light']) .h,
-  :global([data-theme='light']) .v {
-    color: #18181b;
-  }
-  :global([data-theme='light']) .stat {
-    background: #fff;
-    border-color: #e4e4e7;
-  }
-  :global([data-theme='light']) .k,
-  :global([data-theme='light']) .ps {
-    color: #71717a;
-  }
-  :global([data-theme='light']) .table {
-    border-color: #e4e4e7;
-  }
-  :global([data-theme='light']) .tr {
-    color: #27272a;
-  }
-  :global([data-theme='light']) .tr + .tr {
-    border-top-color: #f4f4f5;
-  }
-  :global([data-theme='light']) .av {
-    background: #f4f4f5;
-    color: #52525b;
-  }
-  :global([data-theme='light']) .pill {
-    background: rgba(22, 163, 74, 0.1);
-    color: #15803d;
-  }
-  :global([data-theme='light']) .pill.warn {
-    background: rgba(245, 158, 11, 0.16);
-    color: #a16207;
-  }
-  
-
-  /* Gentle float on the phone; global reduced-motion rule stops it */
-  @media (prefers-reduced-motion: no-preference) {
-    .phone {
-      animation: float 7s ease-in-out infinite;
+  /* Room for the part of the phone that hangs below the console, so the steps rail clears it */
+  @media (min-width: 941px) {
+    .stage {
+      margin-bottom: 3.5rem;
     }
   }
-  @keyframes float {
-    50% {
-      translate: 0 -1.2cqw;
+  /* The Go phone's stand-in where there is no room for it: a line to Go's panel */
+  .go-strip {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-align: start;
+    text-decoration: none;
+  }
+  .go-strip img {
+    flex: none;
+    border-radius: 7px;
+  }
+  .go-strip:hover {
+    color: var(--foreground);
+  }
+  /* Up to 940px the desktop capture would shrink to unreadable text: Talent's mobile layout
+     shows instead, in a window its own width, and Go becomes a line under it */
+  @media (max-width: 940px) {
+    .phone {
+      display: none;
+    }
+    .browser {
+      max-width: 26rem;
+      margin-inline: auto;
+    }
+    .go-strip {
+      display: flex;
     }
   }
 </style>

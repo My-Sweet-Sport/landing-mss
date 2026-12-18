@@ -5,8 +5,11 @@ import { t, ui, url, newsPath, formatDate, type Lang } from '../lib/i18n';
 interface Props {
   entry: CollectionEntry<'news'>;
   lang: Lang;
+  /** h2 under a page's h1 (the news index), h3 under a section's h2 (the home page) */
+  level?: 2 | 3;
 }
-const { entry, lang } = Astro.props;
+const { entry, lang, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
 const n = entry.data;
 const s = ui[lang];
 const href = url(newsPath(entry.id, lang));
@@ -18,7 +21,7 @@ const href = url(newsPath(entry.id, lang));
     <span class={`cat cat-${n.category}`}>{s.categories[n.category]}</span>
   </div>
   <div class="body">
-    <h3><a href={href}>{t(n.title, lang)}</a></h3>
+    <H class="title"><a href={href}>{t(n.title, lang)}</a></H>
     {t(n.summary, lang) && <p>{t(n.summary, lang)}</p>}
   </div>
   {n.image && <img src={url(n.image)} alt="" loading="lazy" />}
@@ -43,10 +46,8 @@ const href = url(newsPath(entry.id, lang));
     gap: 0.5rem;
   }
   time {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 500 0.75rem var(--font-mono);
+    letter-spacing: 0.04em;
     color: var(--muted-foreground);
   }
   .cat {
@@ -57,20 +58,20 @@ const href = url(newsPath(entry.id, lang));
     font-size: 0.75rem;
     font-weight: 500;
   }
-  h3 {
+  .title {
     font-size: var(--step-2);
     transition: color 0.2s;
   }
-  h3 a {
+  .title a {
     text-decoration: none;
   }
   /* Whole row is the click target */
-  h3 a::after {
+  .title a::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  .row:hover h3 {
+  .row:hover .title {
     color: var(--primary-text);
   }
   .body p {

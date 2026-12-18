@@ -11,18 +11,31 @@
   },
   "hero": {
     "title": {
-      "fr": "On aide les athlètes à lire le jeu, et les organisations à trouver leurs talents.",
-      "en": "We help athletes read the game, and organizations find their talent."
+      "fr": "Vos camps d'identification, de l'inscription au dossier d'athlète.",
+      "en": "Your identification camps, from registration to athlete record."
     },
     "subtitle": {
-      "fr": "MySweetSport conçoit des outils numériques pour le volleyball : de l'entraînement cognitif sur vidéo à la gestion des camps d'identification.",
-      "en": "MySweetSport builds digital tools for volleyball, from video-based cognitive training to running identification camps."
+      "fr": "Inscriptions bilingues déjà payées, consentement parental et dossiers d'athlètes, dans une seule console. Et toute l'année, Go pour entraîner la lecture de jeu.",
+      "en": "Bilingual registrations that arrive paid, parental consent and athlete records, in one console. And all year, Go to train game reading."
     },
-    "primaryCta": { "fr": "Voir nos produits", "en": "See our products" },
-    "secondaryCta": { "fr": "Réserver une démo", "en": "Book a demo" }
+    "primaryCta": {
+      "fr": "Voir nos produits",
+      "en": "See our products"
+    },
+    "secondaryCta": {
+      "fr": "Réserver une démo",
+      "en": "Book a demo"
+    },
+    "demoNote": {
+      "fr": "Une démo de 45 minutes, en visioconférence sur Teams.",
+      "en": "A 45-minute demo, by video call on Teams."
+    }
   },
   "about": {
-    "title": { "fr": "Qui sommes-nous", "en": "Who we are" },
+    "title": {
+      "fr": "Qui sommes-nous",
+      "en": "Who we are"
+    },
     "body": {
       "fr": "MySweetSport est une entreprise québécoise de technologie sportive. Nous travaillons avec des athlètes, des entraîneurs et des fédérations pour transformer ce qui se passe sur le terrain en données utiles.\n\nNotre approche est simple : partir des vraies situations de match, mesurer ce qui compte, et donner à chacun un outil qu'il peut utiliser dès aujourd'hui.",
       "en": "MySweetSport is a sports technology company based in Québec. We work with athletes, coaches and federations to turn what happens on the court into useful data.\n\nOur approach is simple: start from real match situations, measure what matters, and give everyone a tool they can use today."
@@ -30,23 +43,26 @@
     "facts": []
   },
   "solutions": {
-    "title": { "fr": "Nos solutions", "en": "What we do" },
+    "title": {
+      "fr": "Une saison de camps, étape par étape",
+      "en": "A camp season, step by step"
+    },
     "intro": {
-      "fr": "Du joueur à la fédération, nos outils couvrent tout le parcours de développement.",
-      "en": "From player to federation, our tools cover the whole development path."
+      "fr": "Avant, pendant et après le camp, puis toute l'année : ce que nous couvrons, et avec quel outil.",
+      "en": "Before, during and after camp, then all year: what we cover, and with which tool."
     },
     "items": [
       {
-        "icon": "brain",
-        "title": { "fr": "Entraînement de la lecture de jeu", "en": "Game-reading training" },
-        "body": {
-          "fr": "Des séquences de vrais matchs, mises en pause au moment clé. L'athlète prédit la zone d'attaque et voit sa précision progresser.",
-          "en": "Real match footage, paused at the key moment. Athletes predict the attack zone and watch their accuracy improve."
-        }
-      },
-      {
         "icon": "users",
-        "title": { "fr": "Gestion des inscriptions", "en": "Registration management" },
+        "phase": {
+          "fr": "Avant le camp",
+          "en": "Before camp"
+        },
+        "product": "talent",
+        "title": {
+          "fr": "Gestion des inscriptions",
+          "en": "Registration management"
+        },
         "body": {
           "fr": "Une plateforme simple pour gérer les inscriptions aux camps : paiement en ligne, consentement parental et dossiers d'athlètes, tout dans une seule console.",
           "en": "A simple platform for camp registrations: online payment, parental consent and athlete records, all in one console."
@@ -54,7 +70,14 @@
       },
       {
         "icon": "eye",
-        "title": { "fr": "Détection de talent en sélection", "en": "Talent detection for selection" },
+        "phase": {
+          "fr": "Jour du camp",
+          "en": "Camp day"
+        },
+        "title": {
+          "fr": "Détection de talent en sélection",
+          "en": "Talent detection for selection"
+        },
         "body": {
           "fr": "Tests psychologiques et oculométrie sur de vraies séquences de match. Chaque athlète obtient un profil, et le personnel compare les candidats selon leur position.",
           "en": "Psychological tests and eye tracking on real match footage. Each athlete gets a profile, and staff compare candidates by position."
@@ -62,16 +85,43 @@
       },
       {
         "icon": "chart",
-        "title": { "fr": "Données de performance", "en": "Performance data" },
+        "phase": {
+          "fr": "Après le camp",
+          "en": "After camp"
+        },
+        "product": "talent",
+        "title": {
+          "fr": "Données de performance",
+          "en": "Performance data"
+        },
         "body": {
           "fr": "Intégration des mesures physiques et des tests pour suivre la progression de chaque athlète dans le temps.",
           "en": "Physical measurements and test results brought together to track each athlete's progress over time."
+        }
+      },
+      {
+        "icon": "brain",
+        "phase": {
+          "fr": "Toute l'année",
+          "en": "All year"
+        },
+        "product": "go",
+        "title": {
+          "fr": "Entraînement de la lecture de jeu",
+          "en": "Game-reading training"
+        },
+        "body": {
+          "fr": "Des séquences de vrais matchs, mises en pause au moment clé. L'athlète prédit la zone d'attaque et voit sa précision progresser.",
+          "en": "Real match footage, paused at the key moment. Athletes predict the attack zone and watch their accuracy improve."
         }
       }
     ]
   },
   "contact": {
-    "title": { "fr": "Parlons de votre programme", "en": "Let's talk about your program" },
+    "title": {
+      "fr": "Parlons de votre prochain camp",
+      "en": "Let's talk about your next camp"
+    },
     "body": {
       "fr": "Fédération, club ou équipe : dites-nous ce que vous cherchez à mesurer ou à améliorer.",
       "en": "Federation, club or team: tell us what you want to measure or improve."

@@ -119,6 +119,12 @@ const choices = (['light', 'dark', 'system'] as const).map((value) => ({ value, 
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
   }
+  @media (pointer: coarse) {
+    .trigger {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
   .trigger:hover,
   .trigger[aria-expanded='true'] {
     background: var(--muted);
